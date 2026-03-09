@@ -88,10 +88,6 @@ INSERT INTO Prof VALUES
 (2, 'Rabe'),
 (3, 'Rasoa');
 
-INSERT INTO Matiere VALUES
-(1, 'Math', 201, 4),
-(2, 'Physique', 202, 3),
-(3, 'Informatique', 203, 5);
 
 
 
@@ -127,5 +123,36 @@ INSERT INTO Operateur(id_Operateur,nom) VALUES(2,"<");
 INSERT INTO Resolution(id_Resolution,nom) VALUES(1,"Plus Petit");
 INSERT INTO Resolution(id_Resolution,nom) VALUES(2,"Plus Grand");
 INSERT INTO Resolution(id_Resolution,nom) VALUES(3,"Moyenne");
+
+
+
+INSERT INTO Etudiants (id_etudiant, nom, numero, class_etudiant) VALUES
+(1, 'Candidat 1', 01, 'L3'),
+(2, 'Candidat 2', 02, 'L3');
+
+
+INSERT INTO Matiere (id_Matiere, nom, numero, Coeff) VALUES
+(1, 'JAVA', 01, 4),
+(2, 'PHP', 02, 3);
+
+INSERT INTO Prof (id_Prof, nom)VALUES
+(1, 'Correcteur 1'),
+(2, 'Correcteur 2'),
+(3, 'Correcteur 3');
+
+
+INSERT INTO Resolution(id_Resolution,nom) VALUES
+(1, 'Petit'),
+(2, 'Grand'),
+(3, 'Moyenne');
+
+
+INSERT INTO Operateur(id_Operateur,nom) VALUES
+(1, '<'),
+(2, '<='),
+(3, '>'),
+(4, '>=');
+
+
 
 

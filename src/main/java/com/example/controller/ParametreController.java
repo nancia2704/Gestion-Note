@@ -1,9 +1,6 @@
 package com.example.controller;
 
 import com.example.model.Parametre;
-import com.example.model.Matiere;
-import com.example.model.Operateur;
-import com.example.model.Resolution;
 
 
 import com.example.repository.ParametreRepository;

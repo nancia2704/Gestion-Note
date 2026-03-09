@@ -98,28 +98,34 @@ public class NoteController {
         return "redirect:/notes";
     }
 
-    // =========================
-    // CALCUL NOTE FINALE
-    // =========================
-    @GetMapping("/finale")
-    public String noteFinale(@RequestParam int idEtudiant,
-                             @RequestParam int idMatiere,
-                             Model model) {
 
-        var notes = noteService.getNotes(idEtudiant, idMatiere);
+    @GetMapping("/finaleForm")
+public String finaleForm(Model model){
+    model.addAttribute("etudiants", etudiantRepository.findAll());
+    model.addAttribute("matieres", matiereRepository.findAll());
+    return "finaleForm"; 
+}
 
-        double diff = 0;
-        double finalNote = 0;
+ 
+   @PostMapping("/calculFinale")
+public String calculNoteFinaleForm(@RequestParam int idEtudiant,
+                                   @RequestParam int idMatiere,
+                                   Model model) {
 
-        if (!notes.isEmpty()) {
-            diff = noteService.calculDifference(notes);
-            finalNote = noteService.calculNoteFinale(idEtudiant, idMatiere);
-        }
+    var notes = noteService.getNotes(idEtudiant, idMatiere);
 
-        model.addAttribute("notes", notes);
-        model.addAttribute("difference", diff);
-        model.addAttribute("noteFinale", finalNote);
+    double diff = 0;
+    double finalNote = 0;
 
-        return "notefinale"; // JSP: notefinale.jsp
+    if(!notes.isEmpty()){
+        diff = noteService.calculDifference(notes);
+        finalNote = noteService.calculNoteFinale(idEtudiant, idMatiere);
     }
+
+    model.addAttribute("notes", notes);
+    model.addAttribute("difference", diff);
+    model.addAttribute("noteFinale", finalNote);
+
+    return "notefinale";
+}
 }
