@@ -1,157 +1,88 @@
-CREATE DATABASES Gestion_Note;
-\c Gestion_Note;
+CREATE DATABASE forrage;
+\c forrage
 
-
-CREATE TABLE Etudiants(
-    id_Etudiant INT PRIMARY KEY ,
-    nom VARCHAR(225),
-    numero INT,
-    Class_Etudiant VARCHAR(225)
+CREATE TABLE Client (
+    id_client SERIAL PRIMARY KEY, 
+    Nom VARCHAR(200),
+    Contact INT 
 );
 
-CREATE TABLE Prof(
-    id_Prof INT PRIMARY KEY,
-    nom VARCHAR(225)
+CREATE TABLE type_devis (
+    id_typedevis SERIAL PRIMARY KEY, 
+    libelle VARCHAR(200)
 );
 
-CREATE TABLE Matiere (
-    id_Matiere INT PRIMARY KEY,
-    nom VARCHAR(225),
-    numero INT,
-    Coeff INT 
+CREATE TABLE Demande (
+    id_demande SERIAL PRIMARY KEY,
+    id_client INT, 
+    lieu VARCHAR(200),
+    district VARCHAR(200),
+    FOREIGN KEY (id_client) REFERENCES Client(id_client)
 );
 
-CREATE TABLE Note (
-     id_Note INT PRIMARY KEY ,
-     id_Etudiant INT,
-     id_Prof INT,
-     id_Matiere INT,
-     note DOUBLE,
-
-     Foreign Key (id_Matiere) REFERENCES Matiere(id_Matiere),
-     Foreign Key (id_Prof) REFERENCES Prof(id_Prof),     
-     Foreign Key (id_Etudiant) REFERENCES Etudiants(id_Etudiant)
-
+CREATE TABLE Devis (
+    id_devis SERIAL PRIMARY KEY, 
+    id_typedevis INT, 
+    id_demande INT,
+    daty DATE,
+    id_statut INT, 
+    FOREIGN KEY (id_statut) REFERENCES Statut (id_statut),
+    FOREIGN KEY (id_typedevis) REFERENCES TypeDevis(id_typedevis),
+    FOREIGN KEY (id_demande) REFERENCES Demande(id_demande)
 );
 
-CREATE TABLE Operateur (
-    id_Operateur INT PRIMARY KEY,
-    nom VARCHAR(225)
-);
-
-CREATE TABLE Resolution(
-    id_Resolution INT PRIMARY KEY,
-    nom VARCHAR(225) 
-);
-
-CREATE TABLE Parametre(
-    id_Parametre INT PRIMARY KEY,
-    id_Operateur INT,
-    id_Matiere INT,
-    id_Resolution INT,
-    Seuil INT,
-
-     Foreign Key (id_Matiere) REFERENCES Matiere(id_Matiere),
-     Foreign Key (id_Resolution) REFERENCES Resolution(id_Resolution),
-     Foreign Key (id_Operateur) REFERENCES Operateur(id_Operateur)
-);
-
-CREATE TABLE Note_Finale(
-    id_NF INT PRIMARY KEY,
-    id_Etudiant INT,
-    note DOUBLE,
-
-    Foreign Key (id_Etudiant) REFERENCES Etudiants (id_Etudiant)
+CREATE TABLE DemandeStatut (
+    id_demande_statut SERIAL PRIMARY KEY,
+    id_demande INT NOT NULL,
+    id_statut INT NOT NULL,
+    Daty TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_demande) REFERENCES Demande(id_demande),
+    FOREIGN KEY (id_statut) REFERENCES Statut(id_statut)
 );
 
 
-
-INSERT INTO Parametre(id_Parametre,id_Operateur,id_Matiere,id_Resolution,Seuil) VALUES
-(1,1,1,2,5),
-(2,2,1,1,3),
-(3,1,1,3,5);
-
-
-INSERT INTO Parametre(id_Parametre,id_Operateur,id_Matiere,id_Resolution,Seuil) VALUES
-(4,1,2,2,6),
-(5,2,2,1,3),
-(6,1,2,3,2);
-
-
-INSERT INTO Etudiants VALUES
-(1, 'Jean', 101, 'L1'),
-(2, 'Marie', 102, 'L1'),
-(3, 'Paul', 103, 'L2');  
-
-INSERT INTO Prof VALUES
-(1, 'Rakoto'),
-(2, 'Rabe'),
-(3, 'Rasoa');
-
-
-
-
-CREATE TABLE Note (
-     id_Note INT PRIMARY KEY ,
-     id_Etudiant INT,
-     id_Prof INT,
-     id_Matiere INT,
-     note DOUBLE,
-
-     Foreign Key (id_Matiere) REFERENCES Matiere(id_Matiere),
-     Foreign Key (id_Prof) REFERENCES Prof(id_Prof),     
-     Foreign Key (id_Etudiant) REFERENCES Etudiants(id_Etudiant)
-
+CREATE TABLE DevisDetail (
+    id_devisDetail SERIAL PRIMARY KEY,
+    id_devis INT,
+    libelle VARCHAR(200),
+    quantite INT
+    montant DECIMAL(10,2),
+    FOREIGN KEY (id_devis) REFERENCES Devis(id_devis)
 );
 
-INSERT INTO Note VALUES
-(7, 1, 1, 2, 10.0),
-(8, 1, 2, 2, 11.0),
-(9, 1, 3, 2, 12.5);
+CREATE TABLE Statut (
+    id_statut SERIAL PRIMARY KEY, 
+    libelle VARCHAR(100)
+);
 
 
+CREATE TABLE Travaux (
+    id_travaux INT SERIAL PRIMARY KEY, 
+    id_demande INT,
+    Foreign Key (id_demande) REFERENCES Demande (id_demande)
+);
 
-INSERT INTO Note VALUES
-(4, 2, 1, 2, 15.5),
-(5, 2, 2, 2, 12.0),
-(6, 2, 3, 2, 17.5);
+CREATE TABLE TravauxStatut (
+    id_travaux_statut SERIAL PRIMARY KEY,
+    id_travaux INT, 
+    id_statut INT,
+    daty date,
+    Foreign Key (id_statut) REFERENCES Statut (id_statut),
+    Foreign Key (id_travaux) REFERENCES Travaux (id_travaux)
+);
 
-INSERT INTO Operateur(id_Operateur,nom) VALUES(1,">");
-INSERT INTO Operateur(id_Operateur,nom) VALUES(2,"<");
+INSERT INTO Client (id_client, nom, contact) VALUES
+(1, 'Nancia', 0383161011);
 
+INSERT INTO type_devis (libelle) VALUES ('ETUDE');
+INSERT INTO type_devis (libelle) VALUES ('FORAGE');
 
-INSERT INTO Resolution(id_Resolution,nom) VALUES(1,"Plus Petit");
-INSERT INTO Resolution(id_Resolution,nom) VALUES(2,"Plus Grand");
-INSERT INTO Resolution(id_Resolution,nom) VALUES(3,"Moyenne");
-
-
-
-INSERT INTO Etudiants (id_etudiant, nom, numero, class_etudiant) VALUES
-(1, 'Candidat 1', 01, 'L3'),
-(2, 'Candidat 2', 02, 'L3');
-
-
-INSERT INTO Matiere (id_Matiere, nom, numero, Coeff) VALUES
-(1, 'JAVA', 01, 4),
-(2, 'PHP', 02, 3);
-
-INSERT INTO Prof (id_Prof, nom)VALUES
-(1, 'Correcteur 1'),
-(2, 'Correcteur 2'),
-(3, 'Correcteur 3');
+INSERT INTO Statut (libelle) VALUES 
+('CREÉ'),
+('REJETÉ'),
+('ACCEPTÉ');
 
 
-INSERT INTO Resolution(id_Resolution,nom) VALUES
-(1, 'Petit'),
-(2, 'Grand'),
-(3, 'Moyenne');
-
-
-INSERT INTO Operateur(id_Operateur,nom) VALUES
-(1, '<'),
-(2, '<='),
-(3, '>'),
-(4, '>=');
 
 
 
